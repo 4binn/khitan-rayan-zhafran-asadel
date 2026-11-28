@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { supabase } from "@/app/lib/supabase";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -7,14 +8,17 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const RSVP_FILE = path.join(DATA_DIR, "rsvps.json");
 
 interface RSVP {
+  id?: number | string;
   name: string;
   attendance: string;
   guests: number;
   message: string;
-  createdAt: string;
+  createdAt?: string;
+  created_at?: string;
 }
 
-async function getRsvps(): Promise<RSVP[]> {
+// Fallback jika env supabase belum diisi (untuk local testing)
+async function getLocalRsvps(): Promise<RSVP[]> {
   try {
     if (!existsSync(RSVP_FILE)) return [];
     const raw = await readFile(RSVP_FILE, "utf-8");
@@ -24,7 +28,7 @@ async function getRsvps(): Promise<RSVP[]> {
   }
 }
 
-async function saveRsvps(rsvps: RSVP[]) {
+async function saveLocalRsvps(rsvps: RSVP[]) {
   if (!existsSync(DATA_DIR)) {
     await mkdir(DATA_DIR, { recursive: true });
   }
@@ -32,8 +36,29 @@ async function saveRsvps(rsvps: RSVP[]) {
 }
 
 export async function GET() {
-  const rsvps = await getRsvps();
-  return NextResponse.json(rsvps);
+  try {
+    if (supabase) {
+      const { data, error } = await supabase
+        .from("rsvps")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (!error && data) {
+        // Map kolom created_at ke createdAt agar konsisten di frontend
+        const mapped = data.map((item) => ({
+          ...item,
+          createdAt: item.created_at,
+        }));
+        return NextResponse.json(mapped);
+      }
+    }
+
+    // Fallback ke file lokal jika Supabase belum aktif
+    const local = await getLocalRsvps();
+    return NextResponse.json(local);
+  } catch {
+    return NextResponse.json([]);
+  }
 }
 
 export async function POST(request: Request) {
@@ -48,18 +73,42 @@ export async function POST(request: Request) {
       );
     }
 
-    const rsvps = await getRsvps();
-
-    const newRsvp: RSVP = {
+    const payload = {
       name: String(name).trim(),
       attendance: String(attendance || "hadir"),
       guests: Number(guests) || 1,
       message: String(message).trim(),
-      createdAt: new Date().toISOString(),
     };
 
+    if (supabase) {
+      const { data, error } = await supabase
+        .from("rsvps")
+        .insert([payload])
+        .select()
+        .single();
+
+      if (error) {
+        console.error("Supabase insert error:", error);
+        return NextResponse.json(
+          { error: error.message },
+          { status: 500 }
+        );
+      }
+
+      return NextResponse.json(
+        { ...data, createdAt: data.created_at },
+        { status: 201 }
+      );
+    }
+
+    // Fallback simpan ke lokal jika tanpa Supabase
+    const rsvps = await getLocalRsvps();
+    const newRsvp = {
+      ...payload,
+      createdAt: new Date().toISOString(),
+    };
     rsvps.push(newRsvp);
-    await saveRsvps(rsvps);
+    await saveLocalRsvps(rsvps);
 
     return NextResponse.json(newRsvp, { status: 201 });
   } catch {
