@@ -54,5 +54,5 @@ export const invitationConfig = {
 
   // --- Musik Latar ---
   // Taruh file MP3 di public/music/background.mp3
-  music: "/music/background.mp3",
+  music: "/music/Maher Zain -Salla Alayka Rahman.mp3",
 };
