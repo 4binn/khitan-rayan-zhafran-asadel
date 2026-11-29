@@ -68,9 +68,12 @@ export default function RSVPSection({ guestName }: { guestName: string }) {
         setIsSubmitted(true);
         setMessage("");
         fetchWishes();
+      } else {
+        const errData = await res.json().catch(() => null);
+        alert(errData?.error || "Gagal mengirim ucapan. Periksa koneksi atau izin database.");
       }
-    } catch {
-      // show error
+    } catch (err: unknown) {
+      alert("Terjadi kesalahan jaringan: " + (err instanceof Error ? err.message : String(err)));
     } finally {
       setIsSubmitting(false);
     }
