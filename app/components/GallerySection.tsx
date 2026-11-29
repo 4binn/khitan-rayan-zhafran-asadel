@@ -7,8 +7,8 @@ import { SectionIconDivider } from "./Ornament";
 import { ChevronLeft, ChevronRight, X, Maximize2 } from "lucide-react";
 
 const BENTO_LAYOUTS: { span: string; objectPos: string }[] = [
-  // 1. Tall hero tile left (Studio keluarga)
-  { span: "col-span-1 md:row-span-2 h-[220px] md:h-full md:min-h-[340px]", objectPos: "object-[50%_20%]" },
+  // 1. Tall hero tile left (Anak baju merah adat)
+  { span: "col-span-1 md:row-span-2 h-[220px] md:h-full md:min-h-[340px]", objectPos: "object-[50%_15%]" },
   // 2. Middle top (Ibu & kedua anak)
   { span: "col-span-1 row-span-1 h-[160px] md:h-[164px]", objectPos: "object-[50%_38%]" },
   // 3. Middle bottom (Keluarga baju biru)

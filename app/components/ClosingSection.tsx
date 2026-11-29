@@ -51,9 +51,9 @@ export default function ClosingSection() {
                 <OrnatePortraitFrame className="w-full h-full shadow-2xl">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/gallery/1.jpg"
+                    src="/images/family.jpg"
                     alt="Keluarga Besar Bpk. Muhamad Sutrisno & Ibu Reni Septiani"
-                    className="w-full h-full object-cover object-[50%_20%]"
+                    className="w-full h-full object-cover object-[50%_15%]"
                   />
                 </OrnatePortraitFrame>
                 <FloralCluster className="absolute -bottom-3 -right-6 w-24 h-20 z-30" flip />

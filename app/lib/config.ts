@@ -28,12 +28,12 @@ export const invitationConfig = {
     startTime: "09:00",
     endTime: "Selesai",
     timezone: "WIB",
-    venue: "Kediaman Keluarga",
+    venue: "Kp. Tanjakan RT.01/01 Ds. Tanjakan Kec. Rajeg Kab. Tangerang - Banten",
     address:
       "Alamat lengkap acara di sini",
-    mapsUrl: "https://maps.google.com/?q=-6.3728,106.8528",
+    mapsUrl: "https://maps.app.goo.gl/72L4oEqVTwDrMNz58",
     mapsEmbed:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.5!2d106.8528!3d-6.3728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMjInMjIuMSJTIDEwNsKwNTEnMTAuMSJF!5e0!3m2!1sen!2sid!4v1",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247.95677474388796!2d106.5181601746001!3d-6.0890912919020055!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e41ffa98a3110db%3A0xb1933c9dc244e3b3!2sWarkop%20Koh%20Ahong!5e0!3m2!1sid!2sid!4v1795949901377!5m2!1sid!2sid",
   },
 
   // --- Galeri Foto ---
@@ -48,8 +48,7 @@ export const invitationConfig = {
   // --- Amplop Digital ---
   gift: {
     accounts: [
-      { bank: "Bank BCA", number: "1234567890", holder: "Muhamad Sutrisno" },
-      { bank: "Bank Mandiri", number: "0987654321", holder: "Reni Septiani" },
+      { bank: "Bank BCA", number: "7435182534", holder: "Reni Septiani" },
     ],
   },
 
